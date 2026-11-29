@@ -2,761 +2,1439 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Área Fit Gim — Plan Hipertrofia Pesada & FST-7 (2 Semanas)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>AreaFit Coach · FST-7 & Hipertrofia Pesada</title>
 <style>
   :root {
-    --bg: #0b0e14;
-    --card: #131822;
-    --card-border: rgba(255, 255, 255, 0.08);
-    --text: #f1f5f9;
-    --muted: #94a3b8;
-    --accent: #38bdf8;
-    --accent-soft: rgba(56, 189, 248, 0.14);
-    --fst7: #f59e0b;
-    --fst7-soft: rgba(245, 158, 11, 0.14);
-    --heavy: #ef4444;
-    --heavy-soft: rgba(239, 68, 68, 0.14);
-    --ok: #10b981;
+    --bg: #080b09;
+    --surface: #0f1411;
+    --surface-2: #151c18;
+    --border: #1e2923;
+    --border-active: #22c55e;
+    --text: #f3f4f6;
+    --muted: #8b9890;
+    --green: #22c55e;
+    --green-dim: rgba(34, 197, 94, 0.14);
+    --amber: #f59e0b;
+    --amber-dim: rgba(245, 158, 11, 0.14);
   }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.5;
-    padding: 16px;
-    max-width: 820px;
-    margin: 0 auto;
-    padding-bottom: 60px;
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif; }
+  body { background: var(--bg); color: var(--text); padding-bottom: 84px; -webkit-font-smoothing: antialiased; }
+  
+  /* Top Header */
+  .topbar {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(8, 11, 9, 0.92); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 16px;
+    display: flex; align-items: center; justify-content: space-between;
   }
-  header {
-    background: linear-gradient(145deg, #161d2b, #0f141e);
-    border: 1px solid var(--card-border);
-    border-radius: 18px;
-    padding: 20px;
-    margin-bottom: 18px;
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand-icon {
+    width: 34px; height: 34px; border-radius: 10px;
+    background: var(--green-dim); border: 1px solid rgba(34,197,94,0.35);
+    display: flex; align-items: center; justify-content: center; color: var(--green); font-weight: 800;
   }
-  h1 {
-    font-size: 1.4rem;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    margin-bottom: 6px;
+  .brand-title { font-size: 16px; font-weight: 700; display: flex; align-items: center; gap: 6px; }
+  .pill-fst { font-size: 11px; padding: 2px 7px; border-radius: 999px; background: var(--green-dim); color: var(--green); border: 1px solid rgba(34,197,94,0.3); font-weight: 700; }
+  .brand-sub { font-size: 12px; color: var(--muted); }
+  .status-group { display: flex; align-items: center; gap: 8px; }
+  .pill-gym {
+    display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600;
+    background: var(--surface); border: 1px solid var(--border); padding: 6px 11px; border-radius: 999px;
   }
-  .subtitle {
-    color: var(--muted);
-    font-size: 0.9rem;
+  .dot-live { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px var(--green); }
+  .btn-help {
+    width: 30px; height: 30px; border-radius: 50%; background: var(--surface); border: 1px solid var(--border);
+    color: var(--muted); font-weight: 700; cursor: pointer;
   }
-  .stats-bar {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
-    margin-top: 16px;
+
+  .container { max-width: 680px; margin: 0 auto; padding: 14px 14px 20px; }
+
+  /* Search */
+  .search-wrap { position: relative; margin-bottom: 14px; }
+  .search-input {
+    width: 100%; background: var(--surface); border: 1px solid var(--border);
+    border-radius: 14px; padding: 11px 14px 11px 38px; color: var(--text); font-size: 14px; outline: none;
   }
-  .stat {
-    background: rgba(255,255,255,0.03);
-    border: 1px solid var(--card-border);
-    border-radius: 12px;
-    padding: 10px;
-    text-align: center;
+  .search-input:focus { border-color: var(--green); }
+  .search-icon { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 14px; }
+
+  /* Day Selector */
+  .days-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; margin-bottom: 14px; }
+  .day-chip {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 13px;
+    padding: 9px 6px; text-align: center; cursor: pointer; transition: 0.15s;
   }
-  .stat-val {
-    font-size: 1.15rem;
-    font-weight: 700;
-    color: var(--accent);
+  .day-chip.active { background: rgba(34, 197, 94, 0.08); border-color: var(--green); }
+  .day-chip-num { font-size: 12px; font-weight: 700; color: var(--text); }
+  .day-chip.active .day-chip-num { color: var(--green); }
+  .day-chip-lbl { font-size: 10.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+  .day-chip.active .day-chip-lbl { color: #86efac; }
+
+  /* Cards */
+  .card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 18px; padding: 16px; margin-bottom: 14px;
   }
-  .stat-lbl {
-    font-size: 0.72rem;
-    color: var(--muted);
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
+  .hero-card { border-color: rgba(34, 197, 94, 0.35); background: linear-gradient(180deg, rgba(34,197,94,0.06) 0%, var(--surface) 100%); }
+  .hero-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 14px; }
+  .hero-title { font-size: 16.5px; font-weight: 700; }
+  .hero-sub { font-size: 12.5px; color: var(--muted); margin-top: 3px; }
+  .btn-primary {
+    background: var(--green); color: #052e16; border: none; border-radius: 11px;
+    padding: 8px 14px; font-weight: 700; font-size: 13px; cursor: pointer; white-space: nowrap;
   }
-  .tabs {
-    display: flex;
-    gap: 8px;
-    margin-bottom: 14px;
-    overflow-x: auto;
-    padding-bottom: 4px;
+  .btn-ghost {
+    background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+    border-radius: 10px; padding: 7px 12px; font-size: 12px; font-weight: 600; cursor: pointer;
   }
-  .tab-btn {
-    background: var(--card);
-    border: 1px solid var(--card-border);
-    color: var(--muted);
-    padding: 10px 14px;
-    border-radius: 12px;
-    font-size: 0.85rem;
-    font-weight: 600;
-    cursor: pointer;
-    white-space: nowrap;
-    transition: all 0.15s ease;
+
+  .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .kpi-box { background: rgba(8, 11, 9, 0.65); border: 1px solid var(--border); border-radius: 12px; padding: 10px; }
+  .kpi-lbl { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+  .kpi-val { font-size: 17px; font-weight: 800; margin: 3px 0 2px; }
+  .kpi-sub { font-size: 11px; color: var(--green); }
+  .progress-track { height: 5px; background: #141b17; border-radius: 999px; margin-top: 12px; overflow: hidden; }
+  .progress-fill { height: 100%; background: var(--green); width: 0%; transition: width 0.25s ease; }
+
+  /* Ficha Técnica Real de Máquina (Reemplaza visor de palitos) */
+  .machine-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+  .machine-select {
+    background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+    border-radius: 11px; padding: 8px 11px; font-size: 13px; font-weight: 600; outline: none; max-width: 100%;
   }
-  .tab-btn.active {
-    background: var(--accent-soft);
-    border-color: var(--accent);
-    color: #fff;
+  .machine-panel {
+    background: #0a0e0c; border: 1px solid var(--border); border-radius: 14px; padding: 14px;
   }
-  .week-toggle {
-    display: flex;
-    gap: 8px;
-    margin-bottom: 16px;
+  .machine-badges { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+  .tag-real {
+    font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 8px;
+    background: var(--amber-dim); color: #fcd34d; border: 1px solid rgba(245,158,11,0.3);
   }
-  .week-btn {
-    flex: 1;
-    background: var(--card);
-    border: 1px solid var(--card-border);
-    color: var(--muted);
-    padding: 10px;
-    border-radius: 12px;
-    font-weight: 600;
-    font-size: 0.88rem;
-    cursor: pointer;
+  .tag-station {
+    font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 8px;
+    background: var(--green-dim); color: var(--green); border: 1px solid rgba(34,197,94,0.3);
   }
-  .week-btn.active {
-    background: #1e293b;
-    border-color: var(--accent);
-    color: var(--accent);
+  .setup-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
+  .setup-item {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 11px; padding: 10px;
   }
-  .day-header {
-    background: var(--card);
-    border: 1px solid var(--card-border);
-    border-radius: 16px;
-    padding: 16px;
-    margin-bottom: 14px;
+  .setup-item-lbl { font-size: 10.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; margin-bottom: 3px; }
+  .setup-item-val { font-size: 12.5px; font-weight: 600; color: var(--text); line-height: 1.35; }
+  .cue-box {
+    background: var(--surface-2); border-left: 3px solid var(--green);
+    border-radius: 10px; padding: 10px 12px; font-size: 12.5px; color: #d1d5db; line-height: 1.45;
   }
-  .day-title {
-    font-size: 1.12rem;
-    font-weight: 700;
-    margin-bottom: 4px;
+
+  /* Exercise Cards in Rutina */
+  .ex-card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 15px; margin-bottom: 13px; }
+  .ex-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+  .ex-name { font-size: 15.5px; font-weight: 700; }
+  .ex-meta { font-size: 12px; color: var(--muted); margin-top: 3px; }
+  .badge-method {
+    font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px; white-space: nowrap;
   }
-  .day-meta {
-    font-size: 0.84rem;
-    color: var(--muted);
+  .m-piramide { background: var(--amber-dim); color: #fbbf24; border: 1px solid rgba(245,158,11,0.3); }
+  .m-fst7 { background: var(--green-dim); color: #4ade80; border: 1px solid rgba(34,197,94,0.35); }
+  .m-principal { background: rgba(255,255,255,0.05); color: #cbd5e1; border: 1px solid var(--border); }
+
+  .ex-note {
+    margin: 11px 0; background: #0b100d; border-left: 3px solid var(--green);
+    padding: 9px 11px; border-radius: 9px; font-size: 12.5px; color: #d1d5db;
   }
-  .ex-card {
-    background: var(--card);
-    border: 1px solid var(--card-border);
-    border-radius: 16px;
-    padding: 16px;
-    margin-bottom: 12px;
+  .ex-actions { display: flex; gap: 8px; margin-bottom: 11px; flex-wrap: wrap; }
+  .btn-chip {
+    background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
+    padding: 6px 11px; border-radius: 9px; font-size: 12px; font-weight: 600; cursor: pointer;
   }
-  .ex-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 10px;
-    margin-bottom: 8px;
+  .btn-chip.running { border-color: var(--green); color: var(--green); }
+
+  /* Sets rows */
+  .set-row {
+    display: grid; grid-template-columns: 36px 1fr 1fr 38px; gap: 8px; align-items: center;
+    background: #0b0f0c; border: 1px solid var(--border); border-radius: 11px;
+    padding: 7px 10px; margin-bottom: 7px;
   }
-  .ex-name {
-    font-size: 1rem;
-    font-weight: 700;
+  .set-row.completed { border-color: rgba(34, 197, 94, 0.45); background: rgba(34, 197, 94, 0.06); }
+  .set-num { font-size: 12px; font-weight: 700; color: var(--muted); }
+  .input-group {
+    display: flex; align-items: center; justify-content: space-between;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 5px 9px;
   }
-  .badge {
-    font-size: 0.72rem;
-    font-weight: 700;
-    padding: 4px 8px;
-    border-radius: 8px;
-    white-space: nowrap;
+  .input-group input {
+    width: 100%; background: transparent; border: none; color: var(--text);
+    font-size: 14px; font-weight: 700; text-align: center; outline: none;
   }
-  .badge-heavy { background: var(--heavy-soft); color: #fca5a5; border: 1px solid rgba(239,68,68,0.3); }
-  .badge-fst7 { background: var(--fst7-soft); color: #fcd34d; border: 1px solid rgba(245,158,11,0.3); }
-  .badge-hyp { background: var(--accent-soft); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.3); }
-  .ex-specs {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    font-size: 0.84rem;
-    color: var(--accent);
-    font-weight: 600;
-    margin-bottom: 8px;
+  .input-unit { font-size: 11px; color: var(--muted); margin-left: 4px; }
+  .btn-check {
+    width: 34px; height: 32px; border-radius: 8px; border: 1px solid var(--border);
+    background: var(--surface); color: var(--muted); cursor: pointer; font-weight: 700;
   }
-  .ex-cue {
-    font-size: 0.84rem;
-    color: var(--muted);
-    background: rgba(255,255,255,0.025);
-    padding: 9px 11px;
-    border-radius: 10px;
-    margin-bottom: 12px;
-    border-left: 3px solid var(--accent);
+  .set-row.completed .btn-check { background: var(--green); color: #052e16; border-color: var(--green); }
+
+  /* Machine Directory View */
+  .dir-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 14px; margin-bottom: 10px; }
+  .dir-title { font-size: 14.5px; font-weight: 700; color: var(--text); display: flex; justify-content: space-between; gap: 8px; }
+  .dir-muscle { font-size: 11.5px; color: var(--green); margin: 3px 0 8px; font-weight: 600; }
+  .dir-desc { font-size: 12.5px; color: #cbd5e1; line-height: 1.4; }
+
+  /* Bottom Nav */
+  .bottom-nav {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 50;
+    background: rgba(8, 11, 9, 0.95); backdrop-filter: blur(12px);
+    border-top: 1px solid var(--border);
+    display: grid; grid-template-columns: repeat(4, 1fr); padding: 8px 0 10px;
   }
-  .sets-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
-    gap: 8px;
+  .nav-item {
+    background: none; border: none; color: var(--muted);
+    display: flex; flex-direction: column; align-items: center; gap: 3px;
+    font-size: 11px; font-weight: 600; cursor: pointer;
   }
-  .set-box {
-    background: #0d1118;
-    border: 1px solid var(--card-border);
-    border-radius: 10px;
-    padding: 8px;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
+  .nav-item.active { color: var(--green); }
+  .nav-ico { font-size: 16px; }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.75); z-index: 80;
+    display: none; align-items: flex-end; justify-content: center; padding: 14px;
   }
-  .set-box.done {
-    border-color: rgba(16, 185, 129, 0.5);
-    background: rgba(16, 185, 129, 0.08);
+  .modal-backdrop.open { display: flex; }
+  .modal-box {
+    background: var(--surface); border: 1px solid var(--border-active);
+    border-radius: 20px; padding: 18px; width: 100%; max-width: 560px;
   }
-  .set-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 0.76rem;
-    color: var(--muted);
-    font-weight: 600;
-  }
-  .set-inputs {
-    display: flex;
-    gap: 6px;
-  }
-  .set-inputs input {
-    width: 100%;
-    background: #161d29;
-    border: 1px solid rgba(255,255,255,0.1);
-    color: #fff;
-    border-radius: 6px;
-    padding: 5px 6px;
-    font-size: 0.82rem;
-    text-align: center;
-  }
-  .check-btn {
-    background: rgba(255,255,255,0.06);
-    border: none;
-    color: var(--muted);
-    border-radius: 6px;
-    padding: 4px;
-    font-size: 0.75rem;
-    font-weight: 600;
-    cursor: pointer;
-  }
-  .set-box.done .check-btn {
-    background: var(--ok);
-    color: #052e16;
-  }
-  .timer-bar {
-    position: fixed;
-    bottom: 14px;
-    left: 50%;
-    transform: translateX(-50%);
-    background: #1e293b;
-    border: 1px solid var(--accent);
-    border-radius: 999px;
-    padding: 8px 16px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.5);
-    z-index: 100;
-  }
-  .timer-display {
-    font-variant-numeric: tabular-nums;
-    font-weight: 700;
-    font-size: 0.95rem;
-    color: #fff;
-    min-width: 48px;
-  }
-  .t-btn {
-    background: var(--accent-soft);
-    border: 1px solid rgba(56,189,248,0.4);
-    color: #fff;
-    border-radius: 999px;
-    padding: 4px 10px;
-    font-size: 0.76rem;
-    font-weight: 600;
-    cursor: pointer;
-  }
+  .hidden { display: none !important; }
 </style>
 </head>
 <body>
 
-<header>
-  <h1>Área Fit Gim · Hipertrofia Pesada + FST-7</h1>
-  <div class="subtitle">Adaptado 100% a las máquinas de tu app · Sesiones de 70–85 min · Foco: Piernas, Braquial y Pecho</div>
-  <div class="stats-bar">
-    <div class="stat">
-      <div class="stat-val" id="stat-done">0/0</div>
-      <div class="stat-lbl">Series Hoy</div>
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-icon">AF</div>
+    <div>
+      <div class="brand-title">AreaFit Coach <span class="pill-fst">FST-7</span></div>
+      <div class="brand-sub">AreaFit Quinta · Superávit 59→65 kg</div>
     </div>
-    <div class="stat">
-      <div class="stat-val">75 min</div>
-      <div class="stat-lbl">Duración Est.</div>
-    </div>
-    <div class="stat">
-      <div class="stat-val" id="stat-week">Sem 1</div>
-      <div class="stat-lbl">Bloque Activo</div>
-    </div>
+  </div>
+  <div class="status-group">
+    <div class="pill-gym"><span class="dot-live"></span> Gym</div>
+    <button class="btn-help" onclick="toggleHelp()">?</button>
   </div>
 </header>
 
-<div class="week-toggle">
-  <button class="week-btn active" onclick="setWeek(1, this)">Semana 1 · Base Pesada</button>
-  <button class="week-btn" onclick="setWeek(2, this)">Semana 2 · Sobrecarga (+kg / +reps)</button>
-</div>
+<main class="container">
+  <div class="search-wrap">
+    <span class="search-icon">🔍</span>
+    <input type="text" id="searchInput" class="search-input" placeholder="Buscar ejercicio, máquina de Área Fit o músculo..." oninput="handleSearch(this.value)">
+  </div>
 
-<div class="tabs" id="day-tabs"></div>
-<div id="workout-container"></div>
+  <!-- Day selector (visible in Inicio & Rutina) -->
+  <div class="days-row" id="daysRow"></div>
 
-<div class="timer-bar">
-  <span style="font-size:0.78rem;color:#94a3b8;">Pausa:</span>
-  <span class="timer-display" id="timer-val">01:30</span>
-  <button class="t-btn" onclick="startTimer(35)">35s FST-7</button>
-  <button class="t-btn" onclick="startTimer(75)">1:15 Hyp</button>
-  <button class="t-btn" onclick="startTimer(120)">2:00 Pesado</button>
+  <!-- VIEW: INICIO -->
+  <section id="view-inicio">
+    <div class="card hero-card">
+      <div class="hero-top">
+        <div>
+          <div class="hero-title" id="heroDayTitle">Día 1 · Pecho & Braquial</div>
+          <div class="hero-sub" id="heroDaySub">7 ejercicios · ~75 min · Empuje pesado, FST-7 y énfasis braquial</div>
+        </div>
+        <button class="btn-primary" onclick="switchTab('rutina')">Entrenar</button>
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi-box">
+          <div class="kpi-lbl">SERIES HOY</div>
+          <div class="kpi-val" id="kpiSeries">0/26</div>
+          <div class="kpi-sub" id="kpiPct">0% completado</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-lbl">PESO ACTUAL</div>
+          <div class="kpi-val">59.0 kg</div>
+          <div class="kpi-sub">Meta: 65.0 kg</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-lbl">PROTOCOLO</div>
+          <div class="kpi-val" id="kpiHabitPct">0%</div>
+          <div class="kpi-sub" id="kpiHabitTxt" onclick="cycleHabit()" style="cursor:pointer;">0/3 hábitos (tocar)</div>
+        </div>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="heroProgress"></div></div>
+    </div>
+
+    <!-- Ficha Técnica Real de la Máquina (Sin dibujitos de palitos) -->
+    <div class="card">
+      <div class="machine-head">
+        <div>
+          <div class="hero-title" id="refMachineTitle">Ficha de Máquina · Press Plano (M)</div>
+          <div class="hero-sub" id="refMachineMuscle">Pectoral Medio · Tríceps</div>
+        </div>
+        <select id="machineSelector" class="machine-select" onchange="selectMachineRef(this.value)"></select>
+      </div>
+
+      <div class="machine-panel" id="machinePanel"></div>
+    </div>
+  </section>
+
+  <!-- VIEW: RUTINA -->
+  <section id="view-rutina" class="hidden">
+    <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+      <div>
+        <div class="hero-title" id="rutinaHeaderTitle">Día 1 · Pecho & Braquial</div>
+        <div class="hero-sub" id="rutinaHeaderSub">7 ejercicios · Duración estimada: 75–85 min</div>
+      </div>
+      <button class="btn-ghost" onclick="resetDay()">Limpiar día</button>
+    </div>
+    <div id="exercisesList"></div>
+  </section>
+
+  <!-- VIEW: MÁQUINAS DE ÁREA FIT -->
+  <section id="view-maquinas" class="hidden">
+    <div class="card">
+      <div class="hero-title">Inventario Real · Área Fit Quinta</div>
+      <div class="hero-sub">Configuración de asiento, agarre y recorrido según las estaciones reales de tu gimnasio.</div>
+    </div>
+    <div id="machinesDirectory"></div>
+  </section>
+
+  <!-- VIEW: PROGRESO -->
+  <section id="view-progreso" class="hidden">
+    <div class="card">
+      <div class="hero-title">Control de Superávit & Volumen</div>
+      <div class="hero-sub">Objetivo: subir de 59.0 kg a 65.0 kg priorizando piernas (sin GAP), pecho y braquial.</div>
+      <div class="kpi-grid" style="margin-top:12px;">
+        <div class="kpi-box">
+          <div class="kpi-lbl">DURACIÓN SESIÓN</div>
+          <div class="kpi-val">75-85m</div>
+          <div class="kpi-sub">7 ejercicios/día</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-lbl">CREATINA</div>
+          <div class="kpi-val">5 g/día</div>
+          <div class="kpi-sub">Diaria constante</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-lbl">DOMINGO</div>
+          <div class="kpi-val">AM / 14h</div>
+          <div class="kpi-sub">Post-almuerzo</div>
+        </div>
+      </div>
+    </div>
+    <div class="card" id="progressSummaryCard"></div>
+  </section>
+</main>
+
+<!-- Bottom Nav -->
+<nav class="bottom-nav">
+  <button class="nav-item active" id="nav-inicio" onclick="switchTab('inicio')"><span class="nav-ico">⌂</span>Inicio</button>
+  <button class="nav-item" id="nav-rutina" onclick="switchTab('rutina')"><span class="nav-ico">☰</span>Rutina</button>
+  <button class="nav-item" id="nav-maquinas" onclick="switchTab('maquinas')"><span class="nav-ico">▣</span>Máquinas</button>
+  <button class="nav-item" id="nav-progreso" onclick="switchTab('progreso')"><span class="nav-ico">ıll</span>Progreso</button>
+</nav>
+
+<!-- Modal Ficha Máquina -->
+<div class="modal-backdrop" id="machineModal" onclick="if(event.target===this) closeModal()">
+  <div class="modal-box">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <div class="hero-title" id="modalTitle">Ficha Técnica</div>
+      <button class="btn-ghost" onclick="closeModal()">Cerrar</button>
+    </div>
+    <div id="modalBody"></div>
+  </div>
 </div>
 
 <script>
-const plan = [
+// Inventario real extraído de las capturas de la app de Área Fit
+const MACHINES_DB = {
+  "press_plano": {
+    name: "Press Plano (M)",
+    appCode: "PRESS PLANO (M)",
+    muscles: "Pectoral Medio · Tríceps",
+    station: "Máquina de Press Horizontal",
+    setup: "Ajustar la ubicación del cuerpo/asiento a la altura de la boca del estómago.",
+    grip: "Agarre neutro/prono alineando exactamente el codo con la muñeca.",
+    execution: "Escápulas firmes contra el respaldo; bajá controlado hasta estirar el pecho y empujá sin golpear el bloqueo.",
+    appBase: "4 × 10 · Pausa 1:00"
+  },
+  "press_inclinado": {
+    name: "Press Inclinado (M)",
+    appCode: "PRESS INCLINADO (M)",
+    muscles: "Pectoral Superior · Deltoide Anterior",
+    station: "Máquina Convergente Inclinada",
+    setup: "Ajustar el asiento a una altura que permita que el codo se alinee con la muñeca.",
+    grip: "Agarre firme a la altura de la clavícula superior.",
+    execution: "Mantené el torso pegado al respaldo, bajá profundo y empujá convergiendo arriba sin despegar hombros.",
+    appBase: "3 × 10"
+  },
+  "peck_deck": {
+    name: "Vuelos Posteriores / Peck Deck (PD)",
+    appCode: "VUELOS POSTERIORES EN MAQUINA (PD)",
+    muscles: "Pectoral Interno / Deltoide Posterior",
+    station: "Máquina Peck Deck Dual",
+    setup: "Ajustar el asiento a una altura en la que el hombro quede cómodo y alineado con los manerales.",
+    grip: "Manerales frontales para aperturas de pecho o agarres internos para posterior.",
+    execution: "Codos semiflexionados; apretá 1 segundo al centro y controlá el retorno buscando el mayor rango de movimiento.",
+    appBase: "3 × 8"
+  },
+  "fondos_maquina": {
+    name: "Fondos en Máquina (A)",
+    appCode: "FONDOS EN MAQUINA (A)",
+    muscles: "Pectoral Inferior · Tríceps",
+    station: "Máquina de Fondos Sentado",
+    setup: "Ajustar asiento a una altura que te permita flexionar el codo sin que el hombro quede por encima de su altura.",
+    grip: "Manerales laterales con muñeca neutra.",
+    execution: "Incliná apenas el torso hacia adelante para cargar pectoral inferior y extendé fuerte sin bloquear brusco.",
+    appBase: "3 × 10"
+  },
+  "press_hombro_manc": {
+    name: "Press de Hombro con Mancuernas",
+    appCode: "PRESS DE HOMBRO CON MANCUERNAS",
+    muscles: "Deltoide Anterior y Medio · Tríceps",
+    station: "Banco Regulable + Mancuernas",
+    setup: "Ajustar el respaldo del banco en posición vertical (85°–90°).",
+    grip: "Tomar mancuernas alineando codo y muñeca en plano escapular.",
+    execution: "Empujá en vertical sin arquear la zona lumbar y bajá controlado hasta la altura de las orejas.",
+    appBase: "3 × 8"
+  },
+  "vuelo_lateral_polea": {
+    name: "Vuelo Lateral en Polea",
+    appCode: "VUELO LATERAL EN POLEA",
+    muscles: "Deltoide Lateral",
+    station: "Torre de Poleas (Polea Baja)",
+    setup: "Ajustar la polea abajo del todo; sujetarse con la mano libre a la estructura.",
+    grip: "Maneral simple a una mano, cable pasando por delante o detrás.",
+    execution: "En un plano escapular a 45°, elevá el brazo liderando con el codo hasta la altura del hombro.",
+    appBase: "3 × 10"
+  },
+  "triceps_polea_alta": {
+    name: "Extensión de Tríceps Polea Alta",
+    appCode: "EXTENSION DE TRICEPS POLEA ALTA",
+    muscles: "Tríceps (Cabeza Lateral y Medial)",
+    station: "Torre de Poleas (Polea Alta)",
+    setup: "Ajustar la polea bien arriba y fijar los codos pegados a los costados del torso.",
+    grip: "Barra recta/V o soga, manteniendo tensión constante arriba.",
+    execution: "Extendé completamente el codo abajo sin balancear el hombro y subí controlado hasta 90°.",
+    appBase: "4 × 8"
+  },
+  "sentadilla_barra": {
+    name: "Sentadilla (B)",
+    appCode: "SENTADILLA (B)",
+    muscles: "Cuádriceps · Glúteo · Core",
+    station: "Rack de Sentadilla Libre / Smith",
+    setup: "Ajustar los pies al ancho de cadera y apoyar la barra justo sobre el trapecio.",
+    grip: "Agarre firme retrayendo escápulas para armar apoyo en espalda alta.",
+    execution: "Realizá una flexión profunda de rodilla buscando el mayor rango de movimiento con torso estable.",
+    appBase: "3 × 8-10 · Pausa 1:00"
+  },
+  "prensa_45": {
+    name: "Prensa 45°",
+    appCode: "PRENSA 45°",
+    muscles: "Cuádriceps · Glúteo",
+    station: "Prensa Inclinada a 45°",
+    setup: "Ajustar los pies en zona media-baja de la plataforma para lograr buena flexión de rodilla.",
+    grip: "Manijas laterales sujetas con fuerza para fijar la cadera al asiento.",
+    execution: "No despegues la zona lumbar; profundidad controlada y empujá con planta completa.",
+    appBase: "3 × 10 · Pausa 1:20"
+  },
+  "peso_muerto": {
+    name: "Peso Muerto (B)",
+    appCode: "PESO MUERTO (B)",
+    muscles: "Isquiotibiales · Glúteo · Espalda Baja",
+    station: "Zona de Peso Libre con Barra Olímpica",
+    setup: "Pies ancho de cadera, tomar la barra por la mitad justo por fuera de las piernas.",
+    grip: "Agarre prono o mixto firme con dorsales activados.",
+    execution: "Llevá la cadera hacia atrás realizando un movimiento de bisagra manteniendo la barra pegada a las piernas.",
+    appBase: "3 × 8 · Pausa 1:10"
+  },
+  "camilla_isquios": {
+    name: "Camilla de Isquiotibiales",
+    appCode: "CAMILLA DE ISQUIOTIBIALES",
+    muscles: "Isquiotibiales (Bíceps Femoral)",
+    station: "Camilla Femoral Tumbado",
+    setup: "Ajustar la palanca de movimiento a la altura de la rodilla y acomodarse boca abajo.",
+    grip: "Agarraderas inferiores firmes manteniendo la pelvis apoyada en el banco.",
+    execution: "Flexioná llevando el rodillo al glúteo y realizá la máxima extensión controlada para enfocar el isquio.",
+    appBase: "3 × 10 · Pausa 1:00"
+  },
+  "extension_cuadriceps": {
+    name: "Extensión Cuádriceps",
+    appCode: "EXTENSION CUADRICEPS",
+    muscles: "Cuádriceps (Vasto Medial y Recto)",
+    station: "Sillón de Cuádriceps",
+    setup: "Ajustar la posición del respaldo y el brazo de palanca de la rodilla a tu medida.",
+    grip: "Manijas laterales para anclar el cuerpo al asiento.",
+    execution: "Realizá la máxima extensión del cuádriceps apretando 1 segundo arriba y bajando sin soltar el peso.",
+    appBase: "4 × 10 · Pausa 1:00"
+  },
+  "puente_gluteo_ht": {
+    name: "Puente de Glúteo (HT)",
+    appCode: "PUENTE DE GLUTEO (HT)",
+    muscles: "Glúteo Mayor · Isquiotibiales",
+    station: "Estación Hip Thrust con Barra",
+    setup: "Ajustar la barra con almohadilla en la cadera, espalda cómoda en el apoyo y pies ancho de hombros.",
+    grip: "Sujetar la barra firmemente para estabilizarla durante el empuje.",
+    execution: "Empujá desde los talones llevando la cadera arriba con retroversión pélvica y pausa de 1 seg.",
+    appBase: "4 × 10 · Pausa 1:00"
+  },
+  "patada_gluteo": {
+    name: "Patada de Glúteo",
+    appCode: "PATADA DE GLUTEO",
+    muscles: "Glúteo Mayor y Medio",
+    station: "Torre de Poleas (Polea Baja + Tobillera)",
+    setup: "Ajustar la tobillera en polea baja, apoyar manos en la columna y semiflexionar rodilla de apoyo.",
+    grip: "Manos firmes en los soportes de la polea para no rotar la cadera.",
+    execution: "Doy una patada controlada hacia atrás manteniendo la polea tensionada en todo el recorrido.",
+    appBase: "3 × 12 · Pausa 1:00"
+  },
+  "gemelos_parado": {
+    name: "Gemelos Parado",
+    appCode: "GEMELOS PARADO",
+    muscles: "Gastrocnemio · Sóleo",
+    station: "Máquina de Gemelos de Pie",
+    setup: "Hombros bajo las almohadillas y pies al ancho de cadera en el borde de la plataforma.",
+    grip: "Manerales frontales de la máquina.",
+    execution: "Realizá dorsiflexión profunda abajo y elevá los talones llevando la carga lo más lejos posible del piso.",
+    appBase: "3 × 10 · Pausa 1:00"
+  },
+  "jalon_isolateral": {
+    name: "Jalón Iso Lateral en Máquina",
+    appCode: "JALON ISO LATERAL EN MAQUINA",
+    muscles: "Dorsal Ancho · Redondo Mayor",
+    station: "Máquina Iso-Lateral Convergente de Espalda",
+    setup: "Ajustar el banco y apoyar el pecho firme contra la almohadilla frontal.",
+    grip: "Tomar los brazos independientes de la máquina.",
+    execution: "Traccioná hacia abajo llevando los codos hacia la cadera y controlando el estiramiento arriba.",
+    appBase: "4 × 8"
+  },
+  "remo_abierto_rmf": {
+    name: "Remo Abierto (RMF)",
+    appCode: "REMO ABIERTO (RMF)",
+    muscles: "Espalda Alta · Trapecio Medio · Deltoide Posterior",
+    station: "Máquina de Remo Inclinado con Apoyo",
+    setup: "Ajustar el apoyo en una posición que quede a 45° con el pecho firme.",
+    grip: "Tomar el agarre abierto alineando codos y muñecas.",
+    execution: "Traccionamos hacia arriba juntando escápulas al final del recorrido.",
+    appBase: "4 × 8"
+  },
+  "dorsalera": {
+    name: "Dorsalera",
+    appCode: "DORSALERA",
+    muscles: "Dorsal Ancho · Bíceps / Braquial",
+    station: "Polea Alta con Traba de Piernas",
+    setup: "Ajustar la traba de la pierna firme sobre los muslos.",
+    grip: "Tomar la barra en agarre prono ancho de hombros (o neutro para enfatizar braquial).",
+    execution: "Llevá la barra hacia la parte alta del pecho sacando pecho y sin tirar el torso hacia atrás.",
+    appBase: "4 × 10"
+  },
+  "remo_dorsalera": {
+    name: "Remo en Dorsalera",
+    appCode: "REMO EN DORSALERA",
+    muscles: "Dorsal · Romboides · Espalda Media",
+    station: "Polea Baja de Dorsalera",
+    setup: "Ajustar los pies en el apoyo de abajo con rodillas semiflexionadas y espalda recta.",
+    grip: "Alinear codo y muñeca en un agarre cerrado neutro.",
+    execution: "Realizá una tracción hacia atrás llevando los codos pegados al cuerpo hacia el abdomen.",
+    appBase: "4 × 10"
+  },
+  "remo_banco_manc": {
+    name: "Remo en Banco Apoyado con Mancuernas",
+    appCode: "REMO EN BANCO APOYADO CON MANCUERNAS",
+    muscles: "Dorsal · Espalda Media · Posterior",
+    station: "Banco Inclinado + Mancuernas",
+    setup: "Ajustar el banco en una posición de 30° o 45° y apoyar el pecho.",
+    grip: "Tomar las mancuernas con agarre neutro.",
+    execution: "Realizar una tracción hacia atrás llevando los codos hacia la cadera sin despegar el pecho.",
+    appBase: "3 × 8"
+  },
+  "curl_braquial_manc": {
+    name: "Curl Martillo / Cruzado con Mancuernas",
+    appCode: "MANCUERNAS · ZONA PESO LIBRE",
+    muscles: "Braquial · Braquiorradial (Grosor de Brazo)",
+    station: "Zona de Mancuernas / Banco Inclinado",
+    setup: "De pie estable o apoyado en banco inclinado a 60° para evitar balanceo.",
+    grip: "Agarre neutro (pulgar hacia arriba) o cruzado hacia el hombro opuesto.",
+    execution: "Subí controlando sin mover el codo, pausa de 1 seg arriba apretando el braquial y bajá lento.",
+    appBase: "4 × 8-10 · Pausa 1:15"
+  },
+  "curl_braquial_polea": {
+    name: "Curl Martillo en Polea Baja con Soga",
+    appCode: "TORRE DE POLEAS · POLEA BAJA",
+    muscles: "Braquial · Braquiorradial",
+    station: "Torre de Poleas (Polea Baja + Soga)",
+    setup: "Polea abajo del todo, un paso atrás para mantener tensión continua desde el inicio.",
+    grip: "Agarre neutro en los extremos de la soga con codos pegados al costado.",
+    execution: "Ideal para FST-7: 7 series con 35 seg de pausa para congestión máxima del braquial.",
+    appBase: "7 × 10-12 · Pausa 0:35"
+  }
+};
+
+// Rutinas de 5 días · Mínimo 7 ejercicios por día (~75-85 min) ajustadas 100% a las máquinas de Área Fit
+const ROUTINES = [
   {
-    id: "d1",
-    tab: "Día 1 · Pierna Pesada",
-    title: "Día 1: Pierna Completa (Énfasis Cuádriceps y Cadena Posterior)",
-    meta: "7 ejercicios · 27 series · ~80 min · Entrenamiento pesado sin GAP",
+    id: "day1",
+    shortTitle: "Día 1",
+    shortSub: "Pecho + Braq...",
+    title: "Día 1 · Pecho Pesado & Braquial",
+    subtitle: "7 ejercicios · ~75–85 min · Empuje pesado, FST-7 en aperturas y énfasis braquial",
     exercises: [
       {
-        name: "1. Sentadilla (B)",
-        type: "heavy",
-        badge: "PESADO · RIR 1-2",
-        sets: 4,
-        reps: "6–8 reps",
-        rest: "Pausa 2:00",
-        cue: "Pies ancho de cadera, barra sobre el trapecio y flexión profunda buscando máximo rango. Controlá 2 seg la bajada."
+        machineId: "press_plano",
+        name: "Press Plano en Máquina",
+        muscles: "Pectoral Medio · Tríceps",
+        rest: 120,
+        method: "Pirámide Invertida",
+        methodClass: "m-piramide",
+        note: "Escápulas firmes contra el respaldo; bajá controlado y empujá sin golpear el bloqueo.",
+        sets: [
+          { kg: "45", reps: "8" },
+          { kg: "40", reps: "10" },
+          { kg: "35", reps: "12" },
+          { kg: "35", reps: "12" }
+        ]
       },
       {
-        name: "2. Prensa 45°",
-        type: "heavy",
-        badge: "PESADO · RIR 1",
-        sets: 4,
-        reps: "8–10 reps",
-        rest: "Pausa 1:45",
-        cue: "Pies en zona media-baja de la plataforma para maximizar flexión de rodilla y foco en cuádriceps sin despegar lumbar."
+        machineId: "press_inclinado",
+        name: "Press Inclinado en Máquina",
+        muscles: "Pectoral Superior · Hombro Ant.",
+        rest: 90,
+        method: "Trabajo Principal",
+        methodClass: "m-principal",
+        note: "Enfocá la fuerza en la clavícula y mantené el torso pegado al respaldo.",
+        sets: [
+          { kg: "35", reps: "8" },
+          { kg: "35", reps: "10" },
+          { kg: "30", reps: "12" },
+          { kg: "30", reps: "12" }
+        ]
       },
       {
-        name: "3. Peso Muerto (B)",
-        type: "heavy",
-        badge: "PESADO · RIR 2",
-        sets: 4,
-        reps: "6–8 reps",
-        rest: "Pausa 2:00",
-        cue: "Pies ancho de cadera, barra pegada a las tibias y bisagra llevando la cadera atrás con espalda neutra."
+        machineId: "fondos_maquina",
+        name: "Fondos en Máquina (A)",
+        muscles: "Pectoral Inferior · Tríceps",
+        rest: 90,
+        method: "Trabajo Principal",
+        methodClass: "m-principal",
+        note: "Asiento regulado para que el hombro no pase su línea; incliná apenas el torso adelante.",
+        sets: [
+          { kg: "40", reps: "10" },
+          { kg: "40", reps: "10" },
+          { kg: "35", reps: "12" }
+        ]
       },
       {
-        name: "4. Camilla de Isquiotibiales",
-        type: "hyp",
-        badge: "HIPERTROFIA",
-        sets: 4,
-        reps: "10–12 reps",
-        rest: "Pausa 1:15",
-        cue: "Boca abajo, rodilla alineada al eje de la palanca. Subida explosiva y bajada controlada sin soltar tensión."
+        machineId: "peck_deck",
+        name: "Peck Deck / Aperturas FST-7",
+        muscles: "Pectoral Interno / Expansión",
+        rest: 35,
+        method: "FST-7 · 7 Series",
+        methodClass: "m-fst7",
+        note: "Codos semiflexionados; apretá 1 segundo al centro y estirá profundo al abrir.",
+        sets: [
+          { kg: "25", reps: "12" },
+          { kg: "25", reps: "12" },
+          { kg: "25", reps: "12" },
+          { kg: "25", reps: "12" },
+          { kg: "25", reps: "12" },
+          { kg: "25", reps: "12" },
+          { kg: "25", reps: "12" }
+        ]
       },
       {
-        name: "5. Puente de Glúteo (HT)",
-        type: "hyp",
-        badge: "HIPERTROFIA",
-        sets: 3,
-        reps: "10 reps",
-        rest: "Pausa 1:15",
-        cue: "Barra sobre cadera con almohadilla, pies ancho de hombros. Pausa de 1 seg arriba apretando glúteo."
+        machineId: "vuelo_lateral_polea",
+        name: "Vuelo Lateral en Polea",
+        muscles: "Deltoide Lateral",
+        rest: 60,
+        method: "Trabajo Principal",
+        methodClass: "m-principal",
+        note: "Polea baja en plano escapular a 45°; liderá el movimiento con el codo.",
+        sets: [
+          { kg: "10", reps: "12" },
+          { kg: "10", reps: "12" },
+          { kg: "10", reps: "12" }
+        ]
       },
       {
-        name: "6. Gemelos Parado",
-        type: "hyp",
-        badge: "HIPERTROFIA",
-        sets: 4,
-        reps: "12–15 reps",
-        rest: "Pausa 1:00",
-        cue: "Pies ancho de cadera, estiramiento profundo abajo (dorsiflexión) y elevación máxima sosteniendo 1 seg."
+        machineId: "curl_braquial_manc",
+        name: "Curl Martillo Cruzado (Braquial)",
+        muscles: "Braquial · Braquiorradial",
+        rest: 75,
+        method: "Prioridad Braquial",
+        methodClass: "m-piramide",
+        note: "Agarre neutro subiendo en diagonal hacia el pecho opuesto para dar grosor al brazo.",
+        sets: [
+          { kg: "14", reps: "8" },
+          { kg: "14", reps: "10" },
+          { kg: "12", reps: "10" },
+          { kg: "12", reps: "12" }
+        ]
       },
       {
-        name: "7. Extensión Cuádriceps (FST-7)",
-        type: "fst7",
-        badge: "FST-7 FINISHER",
-        sets: 7,
-        reps: "10–12 reps",
-        rest: "Pausa 0:35",
-        cue: "Asiento y rodillo ajustados a la rodilla. 7 series con solo 35 seg de pausa para congestión total de cuádriceps."
+        machineId: "curl_braquial_polea",
+        name: "Curl Martillo Braquial FST-7",
+        muscles: "Braquial · Braquiorradial",
+        rest: 35,
+        method: "FST-7 · Braquial",
+        methodClass: "m-fst7",
+        note: "Agarre neutro con soga en polea baja, codos pegados al costado y pausa arriba.",
+        sets: [
+          { kg: "12", reps: "12" },
+          { kg: "12", reps: "12" },
+          { kg: "12", reps: "12" },
+          { kg: "12", reps: "12" },
+          { kg: "12", reps: "12" },
+          { kg: "12", reps: "12" },
+          { kg: "12", reps: "12" }
+        ]
       }
     ]
   },
   {
-    id: "d2",
-    tab: "Día 2 · Pecho & Hombro",
-    title: "Día 2: Pecho Pesado, Deltoide Lateral y Tríceps",
-    meta: "7 ejercicios · 27 series · ~75 min · Prioridad Pecho Superior/Medio",
+    id: "day2",
+    shortTitle: "Día 2",
+    shortSub: "Pierna Pesada",
+    title: "Día 2 · Pierna Pesada (Cuádriceps & Femoral)",
+    subtitle: "7 ejercicios · ~80 min · Bloque principal de piernas sin GAP + FST-7 en extensión",
     exercises: [
       {
-        name: "1. Press Inclinado (M)",
-        type: "heavy",
-        badge: "PESADO · RIR 1-2",
-        sets: 4,
-        reps: "6–8 reps",
-        rest: "Pausa 2:00",
-        cue: "Asiento regulado para alinear codo y muñeca. Escápulas retraídas contra el respaldo y empuje potente."
+        machineId: "sentadilla_barra",
+        name: "Sentadilla (B) Pesada",
+        muscles: "Cuádriceps · Glúteo",
+        rest: 120,
+        method: "Pirámide Invertida",
+        methodClass: "m-piramide",
+        note: "Pies ancho de cadera, barra sobre el trapecio y flexión profunda buscando máximo rango.",
+        sets: [
+          { kg: "60", reps: "8" },
+          { kg: "55", reps: "8" },
+          { kg: "50", reps: "10" },
+          { kg: "50", reps: "10" }
+        ]
       },
       {
-        name: "2. Press Plano (M)",
-        type: "heavy",
-        badge: "PESADO · RIR 1",
-        sets: 4,
-        reps: "8–10 reps",
-        rest: "Pausa 1:45",
-        cue: "Ajustá el asiento para que los agarres queden a la altura de la boca del estómago / pectoral medio."
+        machineId: "prensa_45",
+        name: "Prensa 45° Pesada",
+        muscles: "Cuádriceps · Glúteo",
+        rest: 100,
+        method: "Trabajo Principal",
+        methodClass: "m-principal",
+        note: "No despegues la zona lumbar; profundidad controlada y empujá con planta completa.",
+        sets: [
+          { kg: "120", reps: "8" },
+          { kg: "110", reps: "10" },
+          { kg: "100", reps: "10" },
+          { kg: "100", reps: "12" }
+        ]
       },
       {
-        name: "3. Fondos en Máquina (A)",
-        type: "heavy",
-        badge: "PESADO · RIR 1",
-        sets: 4,
-        reps: "8–10 reps",
-        rest: "Pausa 1:30",
-        cue: "Incliná levemente el torso adelante para cargar pectoral inferior y tríceps; cuidá que el hombro no suba de más."
+        machineId: "peso_muerto",
+        name: "Peso Muerto (B)",
+        muscles: "Isquiotibiales · Cadena Posterior",
+        rest: 110,
+        method: "Trabajo Principal",
+        methodClass: "m-principal",
+        note: "Pies ancho de cadera, barra por la mitad y bisagra llevando cadera atrás.",
+        sets: [
+          { kg: "60", reps: "8" },
+          { kg: "55", reps: "8" },
+          { kg: "50", reps: "10" }
+        ]
       },
       {
-        name: "4. Press de Hombro con Mancuernas",
-        type: "hyp",
-        badge: "HIPERTROFIA",
-        sets: 4,
-        reps: "8–10 reps",
-        rest: "Pausa 1:30",
-        cue: "Banco a 85-90°, codos levemente por delante del plano escapular y muñecas firmes alineadas al antebrazo."
+        machineId: "camilla_isquios",
+        name: "Camilla de Isquiotibiales",
+        muscles: "Isquiotibiales",
+        rest: 75,
+        method: "Trabajo Principal",
+        methodClass: "m-principal",
+        note: "Palanca ajustada a la rodilla, boca abajo; máxima extensión controlada para enfocar isquio.",
+        sets: [
+          { kg: "30", reps: "10" },
+          { kg: "30", reps: "10" },
+          { kg: "25", reps: "12" },
+          { kg: "25", reps: "12" }
+        ]
       },
       {
-        name: "5. Vuelo Lateral en Polea",
-        type: "hyp",
-        badge: "HIPERTROFIA",
-        sets: 4,
-        reps: "12–15 reps",
-        rest: "Pausa 1:00",
-        cue: "Polea baja, elevación en plano escapular a 45° liderando con el codo hasta la altura del hombro."
+        machineId: "puente_gluteo_ht",
+        name: "Puente de Glúteo (HT)",
+        muscles: "Glúteo Mayor · Femoral",
+        rest: 75,
+        method: "Trabajo Principal",
+        methodClass: "m-principal",
+        note: "Barra en cadera y pies ancho de hombros; pausa 1 seg arriba apretando glúteo.",
+        sets: [
+          { kg: "60", reps: "10" },
+          { kg: "60", reps: "10" },
+          { kg: "50", reps: "12" }
+        ]
       },
       {
-        name: "6. Extensión de Tríceps Polea Alta (FST-7)",
-        type: "fst7",
-        badge: "FST-7 FINISHER",
-        sets: 7,
-        reps: "10–12 reps",
-        rest: "Pausa 0:35",
-        cue: "Polea bien arriba, codos pegados al torso sin balanceo. 7 series con 35 seg de pausa manteniendo tensión."
+        machineId: "gemelos_parado",
+        name: "Gemelos Parado",
+        muscles: "Gastrocnemio · Sóleo",
+        rest: 60,
+        method: "Trabajo Principal",
+        methodClass: "m-principal",
+        note: "Pies ancho de cadera, dorsiflexión profunda abajo y subida máxima.",
+        sets: [
+          { kg: "40", reps: "12" },
+          { kg: "40", reps: "12" },
+          { kg: "35", reps: "15" },
+          { kg: "35", reps: "15" }
+        ]
+      },
+      {
+        machineId: "extension_cuadriceps",
+        name: "Extensión Cuádriceps FST-7",
+        muscles: "Cuádriceps · Detalle",
+        rest: 35,
+        method: "FST-7 · 7 Series",
+        methodClass: "m-fst7",
+        note: "Asiento y rodillo a medida; máxima extensión arriba con solo 35s de pausa.",
+        sets: [
+          { kg: "30", reps: "12" },
+          { kg: "30", reps: "12" },
+          { kg: "30", reps: "12" },
+          { kg: "25", reps: "12" },
+          { kg: "25", reps: "12" },
+          { kg: "25", reps: "12" },
+          { kg: "25", reps: "12" }
+        ]
       }
     ]
   },
   {
-    id: "d3",
-    tab: "Día 3 · Espalda & Braquial",
-    title: "Día 3: Espalda Densa, Posterior y Enfoque Braquial",
-    meta: "7 ejercicios · 27 series · ~80 min · Tracción pesada + grosor de brazo",
+    id: "day3",
+    shortTitle: "Día 3",
+    shortSub: "Espalda + Bra...",
+    title: "Día 3 · Espalda Densa, Posterior & Braquial",
+    subtitle: "7 ejercicios · ~80 min · Tracción pesada en máquinas Área Fit + doble estímulo braquial",
     exercises: [
       {
-        name: "1. Jalón Iso Lateral en Máquina",
-        type: "heavy",
-        badge: "PESADO · RIR 1-2",
-        sets: 4,
-        reps: "6–8 reps",
-        rest: "Pausa 2:00",
-        cue: "Pecho firme en el apoyo, traccioná llevando los codos hacia la cadera para exprimir el dorsal."
+        machineId: "jalon_isolateral",
+        name: "Jalón Iso Lateral en Máquina",
+        muscles: "Dorsal Ancho · Redondo",
+        rest: 100,
+        method: "Pirámide Invertida",
+        methodClass: "m-piramide",
+        note: "Pecho firme en el apoyo, traccioná hacia abajo llevando codos a la cadera.",
+        sets: [
+          { kg: "45", reps: "8" },
+          { kg: "40", reps: "8" },
+          { kg: "35", reps: "10" },
+          { kg: "35", reps: "10" }
+        ]
       },
       {
-        name: "2. Remo Abierto (RMF)",
-        type: "heavy",
-        badge: "PESADO · RIR 1",
-        sets: 4,
-        reps: "8 reps",
-        rest: "Pausa 1:45",
-        cue: "Apoyo al pecho a 45°, agarre abierto alineando codos y muñecas, traccionando arriba hacia espalda alta."
+        machineId: "remo_abierto_rmf",
+        name: "Remo Abierto (RMF)",
+        muscles: "Espalda Alta · Trapecio",
+        rest: 90,
+        method: "Trabajo Principal",
+        methodClass: "m-principal",
+        note: "Apoyo al pecho a 45°, agarre abierto alineando codos y muñecas.",
+        sets: [
+          { kg: "40", reps: "8" },
+          { kg: "40", reps: "8" },
+          { kg: "35", reps: "10" },
+          { kg: "35", reps: "10" }
+        ]
       },
       {
-        name: "3. Dorsalera (Agarre Prono)",
-        type: "hyp",
-        badge: "HIPERTROFIA",
-        sets: 4,
-        reps: "10 reps",
-        rest: "Pausa 1:15",
-        cue: "Traba de piernas firme, agarre ancho de hombros bajando la barra hasta la parte alta del pecho."
+        machineId: "dorsalera",
+        name: "Dorsalera (Agarre Prono)",
+        muscles: "Dorsal Ancho · Amplitud",
+        rest: 75,
+        method: "Trabajo Principal",
+        methodClass: "m-principal",
+        note: "Traba de pierna ajustada, agarre prono ancho de hombros bajando al pecho alto.",
+        sets: [
+          { kg: "45", reps: "10" },
+          { kg: "45", reps: "10" },
+          { kg: "40", reps: "10" },
+          { kg: "40", reps: "12" }
+        ]
       },
       {
-        name: "4. Remo en Dorsalera (Polea Baja)",
-        type: "hyp",
-        badge: "HIPERTROFIA",
-        sets: 4,
-        reps: "10 reps",
-        rest: "Pausa 1:15",
-        cue: "Pies firmes en el apoyo, agarre cerrado neutro traccionando hacia el abdomen sin encorvar lumbar."
+        machineId: "remo_dorsalera",
+        name: "Remo en Dorsalera (Agarre Cerrado)",
+        muscles: "Espalda Media · Dorsal Bajo",
+        rest: 75,
+        method: "Trabajo Principal",
+        methodClass: "m-principal",
+        note: "Pies firmes abajo, alineá codo y muñeca en agarre cerrado traccionando al abdomen.",
+        sets: [
+          { kg: "45", reps: "10" },
+          { kg: "45", reps: "10" },
+          { kg: "40", reps: "12" },
+          { kg: "40", reps: "12" }
+        ]
       },
       {
-        name: "5. Vuelos Posteriores en Máquina (PD)",
-        type: "hyp",
-        badge: "HIPERTROFIA",
-        sets: 4,
-        reps: "12 reps",
-        rest: "Pausa 1:00",
-        cue: "Asiento a la altura del hombro, abrí en arco amplio buscando máximo recorrido del deltoide posterior."
+        machineId: "peck_deck",
+        name: "Vuelos Posteriores en Máquina (PD)",
+        muscles: "Deltoide Posterior",
+        rest: 60,
+        method: "Trabajo Principal",
+        methodClass: "m-principal",
+        note: "Asiento regulado al hombro; abrí buscando el mayor rango de movimiento atrás.",
+        sets: [
+          { kg: "25", reps: "10" },
+          { kg: "25", reps: "12" },
+          { kg: "20", reps: "12" }
+        ]
       },
       {
-        name: "6. Curl Martillo Cruzado con Mancuernas (Braquial)",
-        type: "heavy",
-        badge: "PRIORIDAD BRAQUIAL",
-        sets: 4,
-        reps: "8–10 reps",
-        rest: "Pausa 1:15",
-        cue: "Agarre neutro (pulgar arriba) subiendo la mancuerna en diagonal hacia el pectoral opuesto para aislar braquial y braquiorradial."
+        machineId: "curl_braquial_manc",
+        name: "Curl Martillo Pesado con Mancuernas",
+        muscles: "Braquial · Antebrazo",
+        rest: 75,
+        method: "Prioridad Braquial",
+        methodClass: "m-piramide",
+        note: "Subida estricta sin balancear el torso; bajada en 2 segundos.",
+        sets: [
+          { kg: "14", reps: "8" },
+          { kg: "14", reps: "10" },
+          { kg: "12", reps: "10" }
+        ]
       },
       {
-        name: "7. Curl Martillo en Polea Baja con Soga (FST-7)",
-        type: "fst7",
-        badge: "FST-7 BRAQUIAL",
-        sets: 7,
-        reps: "10–12 reps",
-        rest: "Pausa 0:35",
-        cue: "Polea baja con soga en agarre neutro. 7 series con 35 seg de pausa para ensanchar el brazo."
+        machineId: "curl_braquial_polea",
+        name: "Curl Martillo Braquial FST-7",
+        muscles: "Braquial · Braquiorradial",
+        rest: 35,
+        method: "FST-7 · 7 Series",
+        methodClass: "m-fst7",
+        note: "7 series con 35s de descanso en polea baja con soga para máxima expansión del brazo.",
+        sets: [
+          { kg: "12", reps: "12" },
+          { kg: "12", reps: "12" },
+          { kg: "12", reps: "12" },
+          { kg: "12", reps: "12" },
+          { kg: "12", reps: "12" },
+          { kg: "12", reps: "12" },
+          { kg: "12", reps: "12" }
+        ]
       }
     ]
   },
   {
-    id: "d4",
-    tab: "Día 4 · Pierna & Glúteo",
-    title: "Día 4: Frecuencia 2 Pierna (Glúteo, Isquios y Cuádriceps)",
-    meta: "6 ejercicios · 24 series · ~75 min · Volumen alto tren inferior",
+    id: "day4",
+    shortTitle: "Día 4",
+    shortSub: "Glúteo / Femo...",
+    title: "Día 4 · Glúteo, Femoral & Pierna Frecuencia 2",
+    subtitle: "7 ejercicios · ~75–85 min · Cadena posterior pesada + bombeo completo de pierna",
     exercises: [
       {
-        name: "1. Puente de Glúteo (HT) Pesado",
-        type: "heavy",
-        badge: "PESADO · RIR 1",
-        sets: 4,
-        reps: "8–10 reps",
-        rest: "Pausa 1:45",
-        cue: "Carga pesada en barra, mentón levemente hacia el pecho y empuje desde los talones."
+        machineId: "puente_gluteo_ht",
+        name: "Puente de Glúteo (HT) Pesado",
+        muscles: "Glúteo Mayor · Cadena Posterior",
+        rest: 100,
+        method: "Pirámide Invertida",
+        methodClass: "m-piramide",
+        note: "Carga pesada en cadera, pies ancho de hombros y empuje explosivo desde talones.",
+        sets: [
+          { kg: "70", reps: "8" },
+          { kg: "65", reps: "10" },
+          { kg: "60", reps: "10" },
+          { kg: "60", reps: "12" }
+        ]
       },
       {
-        name: "2. Sentadilla Búlgara / Unilateral en Smith",
-        type: "heavy",
-        badge: "PESADO · RIR 1-2",
-        sets: 4,
-        reps: "8 reps/pierna",
-        rest: "Pausa 1:30",
-        cue: "Bajá profundo manteniendo el torso estable y empujando con toda la planta del pie delantero."
+        machineId: "peso_muerto",
+        name: "Peso Muerto (B) Rumano",
+        muscles: "Isquiotibiales · Glúteo",
+        rest: 90,
+        method: "Trabajo Principal",
+        methodClass: "m-principal",
+        note: "Enfatizá el estiramiento del isquio llevando la cadera bien atrás.",
+        sets: [
+          { kg: "55", reps: "8" },
+          { kg: "55", reps: "10" },
+          { kg: "50", reps: "10" }
+        ]
       },
       {
-        name: "3. Camilla de Isquiotibiales",
-        type: "hyp",
-        badge: "HIPERTROFIA",
-        sets: 4,
-        reps: "10–12 reps",
-        rest: "Pausa 1:15",
-        cue: "Cadera pegada al banco sin levantar la pelvis al flexionar."
+        machineId: "prensa_45",
+        name: "Prensa 45° (Pies Altos)",
+        muscles: "Glúteo · Isquiotibiales",
+        rest: 90,
+        method: "Trabajo Principal",
+        methodClass: "m-principal",
+        note: "Pies más arriba en la plataforma para transferir carga a glúteo y femoral.",
+        sets: [
+          { kg: "110", reps: "10" },
+          { kg: "100", reps: "10" },
+          { kg: "100", reps: "12" }
+        ]
       },
       {
-        name: "4. Patada de Glúteo en Polea",
-        type: "hyp",
-        badge: "HIPERTROFIA",
-        sets: 4,
-        reps: "12 reps/pierna",
-        rest: "Pausa 1:00",
-        cue: "Tobillera ajustada, rodilla semiflexionada y patada controlada atrás sin perder tensión de polea."
+        machineId: "camilla_isquios",
+        name: "Camilla de Isquiotibiales",
+        muscles: "Isquiotibiales",
+        rest: 70,
+        method: "Trabajo Principal",
+        methodClass: "m-principal",
+        note: "Pelvis pegada al banco, sin despegar cadera al subir el rodillo.",
+        sets: [
+          { kg: "30", reps: "10" },
+          { kg: "25", reps: "12" },
+          { kg: "25", reps: "12" }
+        ]
       },
       {
-        name: "5. Extensión Cuádriceps",
-        type: "hyp",
-        badge: "HIPERTROFIA",
-        sets: 4,
-        reps: "12 reps",
-        rest: "Pausa 1:00",
-        cue: "Subida controlada y pausa de 1 seg arriba contrayendo el vasto medial."
+        machineId: "patada_gluteo",
+        name: "Patada de Glúteo en Polea",
+        muscles: "Glúteo Mayor y Medio",
+        rest: 60,
+        method: "Trabajo Principal",
+        methodClass: "m-principal",
+        note: "Tobillera ajustada, rodilla semiflexionada y patada atrás manteniendo tensión.",
+        sets: [
+          { kg: "15", reps: "12" },
+          { kg: "15", reps: "12" },
+          { kg: "15", reps: "12" }
+        ]
       },
       {
-        name: "6. Gemelos Parado (FST-7)",
-        type: "fst7",
-        badge: "FST-7 FINISHER",
-        sets: 7,
-        reps: "12–15 reps",
-        rest: "Pausa 0:35",
-        cue: "7 series seguidas con 35 seg de descanso; rango completo en cada repetición."
+        machineId: "extension_cuadriceps",
+        name: "Extensión Cuádriceps",
+        muscles: "Cuádriceps",
+        rest: 60,
+        method: "Trabajo Principal",
+        methodClass: "m-principal",
+        note: "Subida controlada y pausa de 1 seg arriba contrayendo el cuádriceps.",
+        sets: [
+          { kg: "35", reps: "12" },
+          { kg: "35", reps: "12" },
+          { kg: "30", reps: "12" }
+        ]
+      },
+      {
+        machineId: "gemelos_parado",
+        name: "Gemelos Parado FST-7",
+        muscles: "Gastrocnemio · Sóleo",
+        rest: 35,
+        method: "FST-7 · 7 Series",
+        methodClass: "m-fst7",
+        note: "7 series seguidas con 35s de descanso; rango completo en cada repetición.",
+        sets: [
+          { kg: "35", reps: "12" },
+          { kg: "35", reps: "12" },
+          { kg: "35", reps: "12" },
+          { kg: "30", reps: "15" },
+          { kg: "30", reps: "15" },
+          { kg: "30", reps: "15" },
+          { kg: "30", reps: "15" }
+        ]
       }
     ]
   },
   {
-    id: "d5",
-    tab: "Día 5 · Upper + Brazos",
-    title: "Día 5: Torso Superior, Brazos y Hombro (Domingo AM / Post-Almuerzo)",
-    meta: "7 ejercicios · 27 series · ~75 min · Frecuencia 2 Pecho + Braquial/Tríceps",
+    id: "day5",
+    shortTitle: "Día 5",
+    shortSub: "Upper + Brazos",
+    title: "Día 5 · Upper Completo, Hombro & Brazos",
+    subtitle: "7 ejercicios · ~75 min · Frecuencia 2 Torso + FST-7 en Tríceps y Hombro",
     exercises: [
       {
-        name: "1. Press Plano (M) o Inclinado (M)",
-        type: "heavy",
-        badge: "PESADO · RIR 1",
-        sets: 4,
-        reps: "8 reps",
-        rest: "Pausa 1:45",
-        cue: "Elegí la máquina que mejor sensación te deje hoy y buscá progresar carga respecto al Día 2."
+        machineId: "press_inclinado",
+        name: "Press Inclinado (M) Pesado",
+        muscles: "Pectoral Superior",
+        rest: 90,
+        method: "Pirámide Invertida",
+        methodClass: "m-piramide",
+        note: "Asiento alineando codo y muñeca; buscá mejorar marcas respecto al Día 1.",
+        sets: [
+          { kg: "40", reps: "8" },
+          { kg: "35", reps: "10" },
+          { kg: "35", reps: "10" }
+        ]
       },
       {
-        name: "2. Remo en Banco Apoyado con Mancuernas",
-        type: "heavy",
-        badge: "PESADO · RIR 1",
-        sets: 4,
-        reps: "8–10 reps",
-        rest: "Pausa 1:30",
-        cue: "Banco a 30° o 45°, pecho apoyado y tracción de mancuernas hacia la cadera evitando impulso lumbar."
+        machineId: "remo_banco_manc",
+        name: "Remo en Banco Apoyado con Mancuernas",
+        muscles: "Espalda Media · Dorsal",
+        rest: 90,
+        method: "Trabajo Principal",
+        methodClass: "m-principal",
+        note: "Banco a 30° o 45°, pecho apoyado y tracción hacia atrás sin impulso.",
+        sets: [
+          { kg: "18", reps: "8" },
+          { kg: "18", reps: "10" },
+          { kg: "16", reps: "10" }
+        ]
       },
       {
-        name: "3. Fondos en Máquina (A)",
-        type: "hyp",
-        badge: "HIPERTROFIA",
-        sets: 3,
-        reps: "10 reps",
-        rest: "Pausa 1:15",
-        cue: "Controlá el descenso hasta 90° de flexión de codo y extendé fuerte."
+        machineId: "press_hombro_manc",
+        name: "Press de Hombro con Mancuernas",
+        muscles: "Deltoide Anterior y Medio",
+        rest: 90,
+        method: "Trabajo Principal",
+        methodClass: "m-principal",
+        note: "Asiento vertical, codos y muñecas alineados empujando firme.",
+        sets: [
+          { kg: "16", reps: "8" },
+          { kg: "14", reps: "10" },
+          { kg: "14", reps: "10" }
+        ]
       },
       {
-        name: "4. Curl Predicador / Banco Inclinado con Mancuernas",
-        type: "hyp",
-        badge: "BÍCEPS / BRAQUIAL",
-        sets: 4,
-        reps: "10 reps",
-        rest: "Pausa 1:15",
-        cue: "Estiramiento completo abajo sin rebotar; foco en la cabeza larga y braquial."
+        machineId: "fondos_maquina",
+        name: "Fondos en Máquina (A)",
+        muscles: "Tríceps · Pectoral Inferior",
+        rest: 75,
+        method: "Trabajo Principal",
+        methodClass: "m-principal",
+        note: "Controlá la bajada a 90° de codo y extendé completo.",
+        sets: [
+          { kg: "40", reps: "10" },
+          { kg: "40", reps: "10" },
+          { kg: "35", reps: "12" }
+        ]
       },
       {
-        name: "5. Extensión de Tríceps Polea Alta",
-        type: "hyp",
-        badge: "TRÍCEPS",
-        sets: 4,
-        reps: "10–12 reps",
-        rest: "Pausa 1:15",
-        cue: "Bloqueá el codo abajo en cada repetición manteniendo hombros fijos."
+        machineId: "vuelo_lateral_polea",
+        name: "Vuelo Lateral en Polea",
+        muscles: "Deltoide Lateral",
+        rest: 50,
+        method: "Trabajo Principal",
+        methodClass: "m-principal",
+        note: "Polea baja a 45° en plano escapular; tensión continua.",
+        sets: [
+          { kg: "10", reps: "12" },
+          { kg: "10", reps: "12" },
+          { kg: "10", reps: "15" }
+        ]
       },
       {
-        name: "6. Vuelo Lateral en Polea (FST-7)",
-        type: "fst7",
-        badge: "FST-7 HOMBRO",
-        sets: 7,
-        reps: "12–15 reps",
-        rest: "Pausa 0:35",
-        cue: "7 series alternando brazos sin pausa larga para redondear el deltoide lateral."
+        machineId: "curl_braquial_manc",
+        name: "Curl Martillo Cruzado (Braquial)",
+        muscles: "Braquial · Bíceps",
+        rest: 60,
+        method: "Prioridad Braquial",
+        methodClass: "m-piramide",
+        note: "Alternado estricto apretando arriba.",
+        sets: [
+          { kg: "14", reps: "10" },
+          { kg: "12", reps: "10" },
+          { kg: "12", reps: "12" }
+        ]
+      },
+      {
+        machineId: "triceps_polea_alta",
+        name: "Extensión de Tríceps Polea Alta FST-7",
+        muscles: "Tríceps · Expansión",
+        rest: 35,
+        method: "FST-7 · 7 Series",
+        methodClass: "m-fst7",
+        note: "Polea bien arriba, codos fijos; 7 series con 35s de pausa sin perder tensión.",
+        sets: [
+          { kg: "25", reps: "12" },
+          { kg: "25", reps: "12" },
+          { kg: "25", reps: "12" },
+          { kg: "20", reps: "12" },
+          { kg: "20", reps: "12" },
+          { kg: "20", reps: "12" },
+          { kg: "20", reps: "12" }
+        ]
       }
     ]
   }
 ];
 
-let currentWeek = 1;
 let currentDayIdx = 0;
-let timerInterval = null;
+let currentTab = "inicio";
+let selectedMachineId = "press_plano";
+let habitsDone = Number(localStorage.getItem("af_habits") || 0);
+let activeTimers = {};
 
-function getStorageKey(dayId, exIdx, setIdx, field) {
-  return `areafit_w${currentWeek}_${dayId}_e${exIdx}_s${setIdx}_${field}`;
+function getKey(dayId, exIdx, setIdx, field) {
+  return `af_v2_${dayId}_e${exIdx}_s${setIdx}_${field}`;
 }
 
-function setWeek(w, btn) {
-  currentWeek = w;
-  document.querySelectorAll('.week-btn').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  document.getElementById('stat-week').textContent = `Sem ${w}`;
-  renderWorkout();
-}
-
-function renderTabs() {
-  const tabsEl = document.getElementById('day-tabs');
-  tabsEl.innerHTML = plan.map((d, i) => `
-    <button class="tab-btn ${i === currentDayIdx ? 'active' : ''}" onclick="selectDay(${i})">${d.tab}</button>
-  `).join('');
+function renderDaysRow() {
+  const row = document.getElementById("daysRow");
+  row.innerHTML = ROUTINES.map((d, i) => `
+    <div class="day-chip ${i === currentDayIdx ? "active" : ""}" onclick="selectDay(${i})">
+      <div class="day-chip-num">${d.shortTitle}</div>
+      <div class="day-chip-lbl">${d.shortSub}</div>
+    </div>
+  `).join("");
 }
 
 function selectDay(idx) {
   currentDayIdx = idx;
-  renderTabs();
-  renderWorkout();
+  selectedMachineId = ROUTINES[idx].exercises[0].machineId;
+  renderDaysRow();
+  renderInicio();
+  renderRutina();
 }
 
-function toggleSetDone(dayId, exIdx, setIdx) {
-  const key = getStorageKey(dayId, exIdx, setIdx, 'done');
-  const next = localStorage.getItem(key) === '1' ? '0' : '1';
-  localStorage.setItem(key, next);
-  renderWorkout();
+function switchTab(tab) {
+  currentTab = tab;
+  ["inicio", "rutina", "maquinas", "progreso"].forEach(t => {
+    document.getElementById(`view-${t}`).classList.toggle("hidden", t !== tab);
+    document.getElementById(`nav-${t}`).classList.toggle("active", t === tab);
+  });
+  document.getElementById("daysRow").classList.toggle("hidden", tab === "maquinas" || tab === "progreso");
+  if (tab === "progreso") renderProgreso();
 }
 
-function saveVal(dayId, exIdx, setIdx, field, val) {
-  localStorage.setItem(getStorageKey(dayId, exIdx, setIdx, field), val);
+function renderMachineSelector() {
+  const sel = document.getElementById("machineSelector");
+  sel.innerHTML = Object.entries(MACHINES_DB).map(([id, m]) => `
+    <option value="${id}" ${id === selectedMachineId ? "selected" : ""}>${m.name}</option>
+  `).join("");
 }
 
-function renderWorkout() {
-  const day = plan[currentDayIdx];
-  const container = document.getElementById('workout-container');
-  let totalSets = 0;
-  let doneSets = 0;
+function selectMachineRef(id) {
+  selectedMachineId = id;
+  renderMachinePanel();
+}
 
-  let html = `
-    <div class="day-header">
-      <div class="day-title">${day.title}</div>
-      <div class="day-meta">${day.meta} · <strong>${currentWeek === 2 ? 'Objetivo Sem 2: +2.5 kg en básicos o +1-2 reps' : 'Objetivo Sem 1: Técnica estricta y carga base'}</strong></div>
+function renderMachinePanel() {
+  const m = MACHINES_DB[selectedMachineId] || MACHINES_DB.press_plano;
+  document.getElementById("refMachineTitle").textContent = `Ficha Técnica · ${m.name}`;
+  document.getElementById("refMachineMuscle").textContent = m.muscles;
+  document.getElementById("machinePanel").innerHTML = `
+    <div class="machine-badges">
+      <span class="tag-real">APP ÁREA FIT: ${m.appCode}</span>
+      <span class="tag-station">${m.station}</span>
+    </div>
+    <div class="setup-grid">
+      <div class="setup-item">
+        <div class="setup-item-lbl">1. Ajuste de Asiento / Banco</div>
+        <div class="setup-item-val">${m.setup}</div>
+      </div>
+      <div class="setup-item">
+        <div class="setup-item-lbl">2. Agarre y Alineación</div>
+        <div class="setup-item-val">${m.grip}</div>
+      </div>
+    </div>
+    <div class="cue-box">
+      <strong>3. Recorrido y Ejecución (${m.appBase}):</strong> ${m.execution}
     </div>
   `;
-
-  day.exercises.forEach((ex, exIdx) => {
-    const badgeClass = ex.type === 'heavy' ? 'badge-heavy' : ex.type === 'fst7' ? 'badge-fst7' : 'badge-hyp';
-    let setsHtml = '';
-    for (let s = 0; s < ex.sets; s++) {
-      totalSets++;
-      const isDone = localStorage.getItem(getStorageKey(day.id, exIdx, s, 'done')) === '1';
-      if (isDone) doneSets++;
-      const kg = localStorage.getItem(getStorageKey(day.id, exIdx, s, 'kg')) || '';
-      const reps = localStorage.getItem(getStorageKey(day.id, exIdx, s, 'reps')) || '';
-      setsHtml += `
-        <div class="set-box ${isDone ? 'done' : ''}">
-          <div class="set-header">
-            <span>Serie ${s + 1}</span>
-            <button class="check-btn" onclick="toggleSetDone('${day.id}', ${exIdx}, ${s})">${isDone ? '✓ Listo' : 'Marcar'}</button>
-          </div>
-          <div class="set-inputs">
-            <input type="text" placeholder="kg" value="${kg}" onchange="saveVal('${day.id}', ${exIdx}, ${s}, 'kg', this.value)">
-            <input type="text" placeholder="reps" value="${reps}" onchange="saveVal('${day.id}', ${exIdx}, ${s}, 'reps', this.value)">
-          </div>
-        </div>
-      `;
-    }
-
-    html += `
-      <div class="ex-card">
-        <div class="ex-top">
-          <div class="ex-name">${ex.name}</div>
-          <span class="badge ${badgeClass}">${ex.badge}</span>
-        </div>
-        <div class="ex-specs">
-          <span>${ex.sets} series</span>
-          <span>·</span>
-          <span>${ex.reps}</span>
-          <span>·</span>
-          <span>${ex.rest}</span>
-        </div>
-        <div class="ex-cue">${ex.cue}</div>
-        <div class="sets-grid">${setsHtml}</div>
-      </div>
-    `;
-  });
-
-  container.innerHTML = html;
-  document.getElementById('stat-done').textContent = `${doneSets}/${totalSets}`;
 }
 
-function startTimer(seconds) {
-  clearInterval(timerInterval);
+function renderInicio() {
+  const day = ROUTINES[currentDayIdx];
+  document.getElementById("heroDayTitle").textContent = day.title;
+  document.getElementById("heroDaySub").textContent = day.subtitle;
+
+  let total = 0, done = 0;
+  day.exercises.forEach((ex, eIdx) => {
+    ex.sets.forEach((_, sIdx) => {
+      total++;
+      if (localStorage.getItem(getKey(day.id, eIdx, sIdx, "done")) === "1") done++;
+    });
+  });
+
+  const pct = total ? Math.round((done / total) * 100) : 0;
+  document.getElementById("kpiSeries").textContent = `${done}/${total}`;
+  document.getElementById("kpiPct").textContent = `${pct}% completado`;
+  document.getElementById("heroProgress").style.width = `${pct}%`;
+
+  const hPct = Math.round((habitsDone / 3) * 100);
+  document.getElementById("kpiHabitPct").textContent = `${hPct}%`;
+  document.getElementById("kpiHabitTxt").textContent = `${habitsDone}/3 hábitos`;
+
+  renderMachineSelector();
+  renderMachinePanel();
+}
+
+function cycleHabit() {
+  habitsDone = (habitsDone + 1) % 4;
+  localStorage.setItem("af_habits", habitsDone);
+  renderInicio();
+}
+
+function toggleSet(dayId, eIdx, sIdx) {
+  const k = getKey(dayId, eIdx, sIdx, "done");
+  const next = localStorage.getItem(k) === "1" ? "0" : "1";
+  localStorage.setItem(k, next);
+  renderRutina();
+  renderInicio();
+}
+
+function updateInput(dayId, eIdx, sIdx, field, val) {
+  localStorage.setItem(getKey(dayId, eIdx, sIdx, field), val);
+}
+
+function resetDay() {
+  const day = ROUTINES[currentDayIdx];
+  day.exercises.forEach((ex, eIdx) => {
+    ex.sets.forEach((_, sIdx) => {
+      localStorage.removeItem(getKey(day.id, eIdx, sIdx, "done"));
+    });
+  });
+  renderRutina();
+  renderInicio();
+}
+
+function openMachineModal(machineId) {
+  const m = MACHINES_DB[machineId];
+  if (!m) return;
+  document.getElementById("modalTitle").textContent = m.name;
+  document.getElementById("modalBody").innerHTML = `
+    <div class="machine-badges" style="margin-bottom:10px;">
+      <span class="tag-real">${m.appCode}</span>
+      <span class="tag-station">${m.station}</span>
+    </div>
+    <div class="setup-grid">
+      <div class="setup-item">
+        <div class="setup-item-lbl">Ajuste de Máquina</div>
+        <div class="setup-item-val">${m.setup}</div>
+      </div>
+      <div class="setup-item">
+        <div class="setup-item-lbl">Agarre / Postura</div>
+        <div class="setup-item-val">${m.grip}</div>
+      </div>
+    </div>
+    <div class="cue-box"><strong>Ejecución:</strong> ${m.execution}</div>
+  `;
+  document.getElementById("machineModal").classList.add("open");
+}
+
+function closeModal() {
+  document.getElementById("machineModal").classList.remove("open");
+}
+
+function startRestTimer(btnId, seconds) {
+  const btn = document.getElementById(btnId);
+  if (activeTimers[btnId]) {
+    clearInterval(activeTimers[btnId]);
+    delete activeTimers[btnId];
+    btn.classList.remove("running");
+    btn.textContent = `Cronómetro ${seconds}s`;
+    return;
+  }
   let rem = seconds;
-  updateTimerDisplay(rem);
-  timerInterval = setInterval(() => {
+  btn.classList.add("running");
+  btn.textContent = `${rem}s...`;
+  activeTimers[btnId] = setInterval(() => {
     rem--;
     if (rem <= 0) {
-      clearInterval(timerInterval);
-      document.getElementById('timer-val').textContent = "00:00";
+      clearInterval(activeTimers[btnId]);
+      delete activeTimers[btnId];
+      btn.classList.remove("running");
+      btn.textContent = `✓ Listo (${seconds}s)`;
       return;
     }
-    updateTimerDisplay(rem);
+    btn.textContent = `${rem}s...`;
   }, 1000);
 }
 
-function updateTimerDisplay(sec) {
-  const m = String(Math.floor(sec / 60)).padStart(2, '0');
-  const s = String(sec % 60).padStart(2, '0');
-  document.getElementById('timer-val').textContent = `${m}:${s}`;
+function renderRutina(filterText = "") {
+  const day = ROUTINES[currentDayIdx];
+  document.getElementById("rutinaHeaderTitle").textContent = day.title;
+  document.getElementById("rutinaHeaderSub").textContent = day.subtitle;
+
+  const q = filterText.trim().toLowerCase();
+  const listEl = document.getElementById("exercisesList");
+
+  listEl.innerHTML = day.exercises
+    .map((ex, eIdx) => ({ ex, eIdx }))
+    .filter(({ ex }) => !q || ex.name.toLowerCase().includes(q) || ex.muscles.toLowerCase().includes(q))
+    .map(({ ex, eIdx }) => {
+      const timerId = `timer_${day.id}_${eIdx}`;
+      const setsHtml = ex.sets.map((s, sIdx) => {
+        const isDone = localStorage.getItem(getKey(day.id, eIdx, sIdx, "done")) === "1";
+        const kgVal = localStorage.getItem(getKey(day.id, eIdx, sIdx, "kg")) ?? s.kg;
+        const repsVal = localStorage.getItem(getKey(day.id, eIdx, sIdx, "reps")) ?? s.reps;
+        return `
+          <div class="set-row ${isDone ? "completed" : ""}">
+            <div class="set-num">S${sIdx + 1}</div>
+            <div class="input-group">
+              <input type="text" value="${kgVal}" onchange="updateInput('${day.id}', ${eIdx}, ${sIdx}, 'kg', this.value)">
+              <span class="input-unit">kg</span>
+            </div>
+            <div class="input-group">
+              <input type="text" value="${repsVal}" onchange="updateInput('${day.id}', ${eIdx}, ${sIdx}, 'reps', this.value)">
+              <span class="input-unit">reps</span>
+            </div>
+            <button class="btn-check" onclick="toggleSet('${day.id}', ${eIdx}, ${sIdx})">✓</button>
+          </div>
+        `;
+      }).join("");
+
+      return `
+        <div class="ex-card">
+          <div class="ex-top">
+            <div>
+              <div class="ex-name">${ex.name}</div>
+              <div class="ex-meta">${ex.muscles} · Descanso: ${ex.rest}s</div>
+            </div>
+            <span class="badge-method ${ex.methodClass}">${ex.method}</span>
+          </div>
+          <div class="ex-note">${ex.note}</div>
+          <div class="ex-actions">
+            <button class="btn-chip" onclick="openMachineModal('${ex.machineId}')">Ficha máquina</button>
+            <button class="btn-chip" id="${timerId}" onclick="startRestTimer('${timerId}', ${ex.rest})">Cronómetro ${ex.rest}s</button>
+          </div>
+          ${setsHtml}
+        </div>
+      `;
+    }).join("");
 }
 
-renderTabs();
-renderWorkout();
+function renderMachinesDirectory(filterText = "") {
+  const q = filterText.trim().toLowerCase();
+  const dir = document.getElementById("machinesDirectory");
+  dir.innerHTML = Object.values(MACHINES_DB)
+    .filter(m => !q || m.name.toLowerCase().includes(q) || m.muscles.toLowerCase().includes(q) || m.appCode.toLowerCase().includes(q))
+    .map(m => `
+      <div class="dir-card">
+        <div class="dir-title">
+          <span>${m.name}</span>
+          <span class="tag-real">${m.appCode}</span>
+        </div>
+        <div class="dir-muscle">${m.muscles} · ${m.station}</div>
+        <div class="dir-desc"><strong>Ajuste:</strong> ${m.setup} <strong>Ejecución:</strong> ${m.execution}</div>
+      </div>
+    `).join("");
+}
+
+function renderProgreso() {
+  const card = document.getElementById("progressSummaryCard");
+  card.innerHTML = `<div class="hero-title" style="margin-bottom:10px;">Resumen Semanal (7 ejercicios por sesión)</div>` +
+    ROUTINES.map(d => {
+      let total = 0, done = 0;
+      d.exercises.forEach((ex, eIdx) => {
+        ex.sets.forEach((_, sIdx) => {
+          total++;
+          if (localStorage.getItem(getKey(d.id, eIdx, sIdx, "done")) === "1") done++;
+        });
+      });
+      return `
+        <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);font-size:13px;">
+          <span>${d.title}</span>
+          <strong style="color:var(--green);">${done}/${total} series</strong>
+        </div>
+      `;
+    }).join("");
+}
+
+function handleSearch(val) {
+  if (currentTab === "maquinas") {
+    renderMachinesDirectory(val);
+  } else {
+    if (currentTab !== "rutina" && val.trim().length > 0) switchTab("rutina");
+    renderRutina(val);
+  }
+}
+
+function toggleHelp() {
+  alert("AreaFit Coach · 5 días × 7 ejercicios (75–85 min).
+• Tocá 'Ficha máquina' en cualquier ejercicio para ver el ajuste real de asiento y agarre de Área Fit.
+• Tocá ✓ para marcar cada serie y guardar tus kilos.");
+}
+
+renderDaysRow();
+renderInicio();
+renderRutina();
+renderMachinesDirectory();
 </script>
 </body>
 </html>
